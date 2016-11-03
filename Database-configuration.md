@@ -2,7 +2,7 @@
 
 ## Basic Database Configuration
 
-```
+```sql
 CREATE TABLE [dbo].[Object] (
     [Id]   VARCHAR (36)  NOT NULL,
     [Name] VARCHAR (MAX) NOT NULL,
@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[Object] (
 );
 ```
 
-```
+```sql
 CREATE TABLE [dbo].[Subject] (
     [Id]    VARCHAR (36)  NOT NULL,
     [Name ] VARCHAR (MAX) NOT NULL,
@@ -18,7 +18,7 @@ CREATE TABLE [dbo].[Subject] (
 );
 ```
 
-```
+```sql
 CREATE TABLE [dbo].[Verb] (
     [Id]   VARCHAR (36)  NOT NULL,
     [Name] VARCHAR (MAX) NOT NULL,
@@ -26,7 +26,7 @@ CREATE TABLE [dbo].[Verb] (
 );
 ```
 
-```
+```sql
 CREATE TABLE [dbo].[Entries] (
     [Subject] VARCHAR (36) NOT NULL,
     [Verb]    VARCHAR (36) NOT NULL,
@@ -40,7 +40,7 @@ CREATE TABLE [dbo].[Entries] (
 
 ## Default Insert Statement
 
-```
+```sql
 IF NOT EXISTS(SELECT 1 FROM Verb WHERE Verb.Name=@Verb) 
 BEGIN
 	INSERT INTO Verb VALUES (NEWID(), @Verb);
@@ -57,7 +57,7 @@ END
 
 ## Default Select Statement
 
-```
+```sql
 SELECT Subject.Name
 FROM Entries JOIN Subject ON Entries.Subject=Subject.Id
 WHERE Entries.Verb = (SELECT Verb.Id FROM Verb WHERE Verb.Name=@Verb) 
@@ -68,7 +68,7 @@ AND Entries.Object=(SELECT Object.Id FROM Object WHERE Object.Name=@Object);
 
 ## Basic Database Configuration
 
-```
+```sql
 CREATE TABLE [dbo].[Log] (
     [Id]        INT            IDENTITY (1, 1) NOT NULL,
     [Date]      DATETIME       NOT NULL,
@@ -80,7 +80,7 @@ CREATE TABLE [dbo].[Log] (
 );
 ```
 
-```
+```sql
 CREATE TABLE [dbo].[Exceptions] (
     [Id] VARCHAR (250) NOT NULL,
     PRIMARY KEY CLUSTERED ([Id] ASC)
@@ -88,7 +88,7 @@ CREATE TABLE [dbo].[Exceptions] (
 ```
 
 ###For english:
-```
+```sql
 INSERT INTO [dbo].[Exceptions] ([Id]) VALUES ('has')
 INSERT INTO [dbo].[Exceptions] ([Id]) VALUES ('is')
 ```
