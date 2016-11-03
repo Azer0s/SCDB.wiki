@@ -1,4 +1,6 @@
-# Basic Database Configuration
+# **scdb_data**
+
+## Basic Database Configuration
 
 ```
 CREATE TABLE [dbo].[Object] (
@@ -36,7 +38,7 @@ CREATE TABLE [dbo].[Entries] (
 );
 ```
 
-# Default Insert Statement
+## Default Insert Statement
 
 ```
 IF NOT EXISTS(SELECT 1 FROM Verb WHERE Verb.Name=@Verb) 
@@ -53,7 +55,7 @@ BEGIN
 END
 ```
 
-# Default Select Statement
+## Default Select Statement
 
 ```
 SELECT Subject.Name
@@ -62,4 +64,31 @@ WHERE Entries.Verb = (SELECT Verb.Id FROM Verb WHERE Verb.Name=@Verb)
 AND Entries.Object=(SELECT Object.Id FROM Object WHERE Object.Name=@Object);
 ```
 
+# **scdb_app**
 
+## Basic Database Configuration
+
+```
+CREATE TABLE [dbo].[Log] (
+    [Id]        INT            IDENTITY (1, 1) NOT NULL,
+    [Date]      DATETIME       NOT NULL,
+    [Thread]    VARCHAR (255)  NOT NULL,
+    [Level]     VARCHAR (50)   NOT NULL,
+    [Logger]    VARCHAR (255)  NOT NULL,
+    [Message]   VARCHAR (4000) NOT NULL,
+    [Exception] VARCHAR (2000) NULL
+);
+```
+
+```
+CREATE TABLE [dbo].[Exceptions] (
+    [Id] VARCHAR (250) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+```
+
+###For english:
+```
+INSERT INTO [dbo].[Exceptions] ([Id]) VALUES ('has')
+INSERT INTO [dbo].[Exceptions] ([Id]) VALUES ('is')
+```
