@@ -5,6 +5,7 @@ Statement:  Anna owns a car.
 <br>
 Question: Who owns a car? -> Anna
 <br>
+Statement as a question: Anna owns a car? -> true
 
 The basic idea of SCDB is, to assign a predicate for a specific object and use that predicate later on without having to write a single line of code or having to deal with a database yourself.
 <br>
