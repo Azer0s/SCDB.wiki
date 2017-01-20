@@ -16,4 +16,4 @@ Of course, there is a small API available (much WIP, but works fine for the most
 
 **tl;dr**
 <br>
-It gets stuff done efficiently without you having to work.
+It converts sentences into database statements.
